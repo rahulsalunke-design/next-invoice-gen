@@ -2,6 +2,12 @@
   box-sizing: border-box;
 }
 
+:root {
+  /* Strong custom curves: the built-in CSS easings are too weak */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
 body {
   margin: 0;
   padding: 40px 16px;
@@ -53,6 +59,19 @@ body {
   border-radius: 4px;
   font-size: 14px;
   text-align: right;
+}
+
+/* Fields: smooth border/shadow change on focus */
+input,
+select {
+  transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+
+input:focus-visible,
+select:focus-visible {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
 }
 
 /* Bill to */
@@ -137,9 +156,11 @@ body {
   user-select: none;
 }
 
-.drag-handle:hover {
-  color: #2563eb;
-  background: #dbeafe;
+@media (hover: hover) and (pointer: fine) {
+  .drag-handle:hover {
+    color: #2563eb;
+    background: #dbeafe;
+  }
 }
 
 .drag-handle:active {
@@ -171,9 +192,11 @@ body {
   cursor: pointer;
 }
 
-.delete-btn:hover {
-  color: #dc2626;
-  background: #fee2e2;
+@media (hover: hover) and (pointer: fine) {
+  .delete-btn:hover {
+    color: #dc2626;
+    background: #fee2e2;
+  }
 }
 
 .delete-btn:focus-visible {
@@ -193,8 +216,10 @@ body {
   cursor: pointer;
 }
 
-.add-item-btn:hover {
-  background: #1d4ed8;
+@media (hover: hover) and (pointer: fine) {
+  .add-item-btn:hover {
+    background: #1d4ed8;
+  }
 }
 
 /* Clear invoice button: quiet outline, red on hover */
@@ -209,10 +234,12 @@ body {
   cursor: pointer;
 }
 
-.clear-btn:hover {
-  color: #dc2626;
-  border-color: #dc2626;
-  background: #fee2e2;
+@media (hover: hover) and (pointer: fine) {
+  .clear-btn:hover {
+    color: #dc2626;
+    border-color: #dc2626;
+    background: #fee2e2;
+  }
 }
 
 /* Totals block */
@@ -249,6 +276,73 @@ body {
   border-bottom: none;
 }
 
+/* Every pressable control: specific properties only, and a press response */
+.add-item-btn,
+.clear-btn,
+.print-btn,
+.preview-btn,
+.logo-btn,
+.delete-btn,
+.drag-handle {
+  transition: transform 160ms var(--ease-out), color 150ms ease,
+    background-color 150ms ease, border-color 150ms ease;
+}
+
+.add-item-btn:active,
+.clear-btn:active,
+.print-btn:active,
+.preview-btn:active,
+.logo-btn:active,
+.delete-btn:active {
+  transform: scale(0.97);
+}
+
+/* Table rows: enter from slightly below, exit faster than enter */
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes row-out {
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.items tr.row-enter {
+  animation: row-in 220ms var(--ease-out);
+}
+
+.items tr.row-exit {
+  animation: row-out 150ms var(--ease-out) forwards;
+  pointer-events: none;
+}
+
+.items tr.dragging {
+  transition: opacity 150ms var(--ease-out);
+}
+
+/* Reduced motion: keep fades, drop movement */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes row-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .add-item-btn:active,
+  .clear-btn:active,
+  .print-btn:active,
+  .preview-btn:active,
+  .logo-btn:active,
+  .delete-btn:active {
+    transform: none;
+  }
+}
+
 /* Keep the hidden attribute working even on elements with their own display */
 [hidden] {
   display: none !important;
@@ -278,10 +372,12 @@ body {
   cursor: pointer;
 }
 
-.logo-btn:hover {
-  color: #2563eb;
-  border-color: #2563eb;
-  background: #dbeafe;
+@media (hover: hover) and (pointer: fine) {
+  .logo-btn:hover {
+    color: #2563eb;
+    border-color: #2563eb;
+    background: #dbeafe;
+  }
 }
 
 .logo-message {
@@ -303,11 +399,13 @@ body {
   cursor: pointer;
 }
 
-.print-btn:hover,
-.preview-btn:hover {
-  color: #2563eb;
-  border-color: #2563eb;
-  background: #dbeafe;
+@media (hover: hover) and (pointer: fine) {
+  .print-btn:hover,
+  .preview-btn:hover {
+    color: #2563eb;
+    border-color: #2563eb;
+    background: #dbeafe;
+  }
 }
 
 /* PREVIEW MODE: body gets the "preview" class, so the invoice looks like a finished document */
