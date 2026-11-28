@@ -73,8 +73,11 @@ const STORAGE_KEY = "invoice-draft";
 
 // Build a new row and add it to the table body.
 // With no argument it is an empty row. With saved data it is filled in.
-function addItemRow(item) {
+function addItemRow(item, animate) {
   const row = document.createElement("tr");
+  if (animate) {
+    row.classList.add("row-enter"); // only rows the user adds play the entrance
+  }
 
   row.innerHTML = `
     <td class="move-cell">
@@ -236,7 +239,7 @@ function loadInvoice() {
 
 // Run addItemRow every time the button is clicked, then save
 addItemBtn.addEventListener("click", function () {
-  addItemRow();
+  addItemRow(undefined, true);
   saveInvoice();
 });
 
@@ -337,15 +340,24 @@ itemsBody.addEventListener("click", function (event) {
     return; // the click was not on a Delete button
   }
 
-  deleteBtn.closest("tr").remove();
+  const row = deleteBtn.closest("tr");
+  const finishDelete = function () {
+    row.remove();
+    // Never leave the table empty: add a fresh row if the last one was deleted
+    if (itemsBody.children.length === 0) {
+      addItemRow();
+    }
+    recalculateTotals();
+    saveInvoice();
+  };
 
-  // Never leave the table empty: add a fresh row if the last one was deleted
-  if (itemsBody.children.length === 0) {
-    addItemRow();
+  // Exit is faster than enter. Skip it entirely for reduced motion.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    finishDelete();
+  } else {
+    row.classList.add("row-exit");
+    row.addEventListener("animationend", finishDelete, { once: true });
   }
-
-  recalculateTotals();
-  saveInvoice();
 });
 
 // LOGO UPLOAD: the visible button opens the hidden file picker
