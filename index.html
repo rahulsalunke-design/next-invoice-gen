@@ -22,6 +22,11 @@
           <p id="logo-message" class="logo-message" role="status"></p>
         </div>
       </div>
+      <div class="header-right">
+      <div class="header-actions">
+        <button type="button" id="print-btn" class="print-btn">Print / Save as PDF</button>
+        <button type="button" id="preview-btn" class="preview-btn">Preview</button>
+      </div>
       <div class="invoice-meta">
         <p><label for="invoice-number">Invoice No:</label> <input type="text" id="invoice-number" value="INV-001"></p>
         <p><label for="issue-date">Issue date:</label> <input type="date" id="issue-date"></p>
@@ -35,7 +40,8 @@
             <option value="GBP">GBP (£)</option>
           </select>
         </p>
-      </div>  
+      </div>
+      </div>
     </header>
 
     <!-- Bill to block -->
@@ -65,8 +71,6 @@
 
     <button type="button" id="add-item-btn" class="add-item-btn">Add item</button>
     <button type="button" id="clear-btn" class="clear-btn">Clear invoice</button>
-    <button type="button" id="print-btn" class="print-btn">Print / Save as PDF</button>
-    <button type="button" id="preview-btn" class="preview-btn">Preview</button>
 
     <!-- Totals block -->
     <section class="totals">

@@ -536,3 +536,23 @@ body.preview .items th {
     break-before: avoid;
   }
 }
+
+/* Preview button sits in the top right corner of the invoice */
+.header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.header-actions .print-btn,
+.header-actions .preview-btn {
+  margin: 0;
+}
